@@ -42,11 +42,16 @@ Added on top of every other rule in this file; it changes and removes none of th
 
 **5. Big Java jobs** (Tj, 2026-12-20): for a large job in Java code (many files, or a big round of changes), install the Java language server (jdtls) at the start of the session, so that the jdtls-lsp plugin catches errors while editing. Small jobs skip it, because the GitHub Actions build still catches compile errors.
 
+**6. Review findings** (Tj, 2026-12-12): "Do not assume correctness". Check every finding in the code before you fix it.
+
+**A new repository** gets all of these rules in its `CLAUDE.md`, and a `HANDOFF.md`, with its first commit.
+
 ## Other rules
 - Keep the APK small and fast (Android 10 Go / MT8168): framework APIs only, no AndroidX.
 - Never change pay tables / reel strips without re-running the RTP tests. Both games target **94.00 % RTP**:
   Dragon's Hoard `RtpTest` (exact, ±0.02 %) and Neon Reaper `RtpExactTest` + `CalibrationTest` + `FullGameTest`
   (94 % at every stake). Python references: `tools/dragon_model.py`, `tools/reaper_model.py`.
+- **Release check first, every time (Tj, 2026-12-26; rule 3 of "Standing rules for all work" in `CLAUDE.md`):** before shipping, compare with the last released version. Nothing that worked may be broken, slower or gone, and no more battery, CPU or RAM than needed (look for battery leaks and races). Write what was tested, and what was not, into the handoff.
 - To ship: copy release APKs into `release/` and bump versionName/versionCode, then `SHIP=1 tools/checkpoint.sh "release vX"`.
   **Pushing `release/*.apk` on any branch publishes a public GitHub Release** (release.yml) — do it deliberately.
 - **Release trap (happened once):** `release.yml` fires on any push whose diff against the branch's PREVIOUS remote tip touches
